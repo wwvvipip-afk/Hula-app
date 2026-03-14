@@ -95,7 +95,7 @@
                 v-model:value="info.mobile"
                 placeholder="请输入手机号"
                 :maxlength="11"
-                :allow-input="(v) => /^\d*$/.test(v)"
+                :allow-input="(v: string) => /^\d*$/.test(v)"
                 @focus="handleInputState($event, 'mobile')"
                 @blur="handleInputState($event, 'mobile')">
                 <template #prefix>
