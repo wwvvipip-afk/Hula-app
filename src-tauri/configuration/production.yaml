@@ -1,5 +1,5 @@
 database:
   sqlite_file: db.sqlite
 backend:
-  base_url: http://202.189.6.84:8080/api
-  ws_url: ws://202.189.6.84:8080/api/ws/ws
+  base_url: http://202.189.6.84:18760/api
+  ws_url: ws://202.189.6.84:18760/api/ws/ws
