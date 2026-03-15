@@ -66,7 +66,7 @@ impl ImRequestClient {
         extra_headers: Option<Vec<(&str, &str)>>,
     ) -> reqwest::RequestBuilder {
         let url = format!("{}/{}", self.base_url, path);
-        let mut request_builder = self.client.request(method.clone(), &url);
+        let mut request_builder = self.client.request(method, &url);
 
         // 设置 token 请求头
         if let Some(token) = &self.token {
@@ -83,7 +83,7 @@ impl ImRequestClient {
         // 设置请求体
         if let Some(body) = body {
             request_builder = request_builder.json(body);
-        } else if method != http::Method::GET {
+        } else {
             request_builder = request_builder.json(&serde_json::json!({}));
         }
 
@@ -326,7 +326,6 @@ pub enum ImUrl {
     CheckToken,
     Logout,
     Register,
-    RegisterByMobile,
     GetQiniuToken,
     InitConfig,
     StorageProvider,
@@ -561,7 +560,6 @@ impl ImUrl {
             ImUrl::CheckToken => (http::Method::POST, "oauth/check"),
             ImUrl::Logout => (http::Method::POST, "oauth/anyUser/logout"),
             ImUrl::Register => (http::Method::POST, "oauth/anyTenant/registerByEmail"),
-            ImUrl::RegisterByMobile => (http::Method::POST, "oauth/anyTenant/registerByMobile"),
 
             // 系统相关
             ImUrl::GetQiniuToken => (http::Method::GET, "system/anyTenant/ossToken"),
@@ -576,7 +574,7 @@ impl ImUrl {
 
             // 验证码相关
             ImUrl::SendCaptcha => (http::Method::POST, "oauth/anyTenant/sendEmailCode"),
-            ImUrl::SendSmsCaptcha => (http::Method::GET, "oauth/anyTenant/sendSmsCode"),
+            ImUrl::SendSmsCaptcha => (http::Method::POST, "oauth/anyTenant/sendSmsCode"),
             ImUrl::GetCaptcha => (http::Method::GET, "oauth/anyTenant/captcha"),
 
             // 群公告相关
@@ -873,7 +871,6 @@ impl ImUrl {
             "checkToken" => Ok(ImUrl::CheckToken),
             "logout" => Ok(ImUrl::Logout),
             "register" => Ok(ImUrl::Register),
-            "registerByMobile" => Ok(ImUrl::RegisterByMobile),
 
             // 系统相关
             "getQiniuToken" => Ok(ImUrl::GetQiniuToken),
