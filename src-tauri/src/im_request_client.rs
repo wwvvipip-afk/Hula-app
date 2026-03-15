@@ -66,7 +66,7 @@ impl ImRequestClient {
         extra_headers: Option<Vec<(&str, &str)>>,
     ) -> reqwest::RequestBuilder {
         let url = format!("{}/{}", self.base_url, path);
-        let mut request_builder = self.client.request(method, &url);
+        let mut request_builder = self.client.request(method.clone(), &url);
 
         // 设置 token 请求头
         if let Some(token) = &self.token {
